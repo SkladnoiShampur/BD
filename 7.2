@@ -1,0 +1,29 @@
+Set date Italian
+Select 1
+Use GR
+Index on Ng to GR_ng
+Set index to GR_ng
+
+Select 2
+Use STUD
+Index on Ngr to STUD_Ngr
+Set index to STUD_Ngr
+
+Select 1
+Set relation to Ng into STUD
+
+Do while !Eof()
+   ? Ng, Spec
+   
+   Select 2
+   Seek GR->Ng
+   Do while !Eof() .and. Ngr = GR->Ng
+      ? "   ", fio
+      Skip
+   Enddo
+   
+   Select 1
+   Skip
+Enddo
+
+Close databases
